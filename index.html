@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Job Application Tracker</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f8;
+      padding: 30px;
+    }
+    h2 {
+      text-align: center;
+    }
+    .container {
+      max-width: 600px;
+      margin: auto;
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+    }
+    input, select, button {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+    }
+    button {
+      background: #4f46e5;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #4338ca;
+    }
+    .job {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #eef2ff;
+      padding: 10px;
+      margin-top: 10px;
+      border-radius: 5px;
+    }
+    .delete {
+      background: red;
+      padding: 5px 10px;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h2>Job Application Tracker</h2>
+
+    <input id="company" placeholder="Company Name" />
+    <input id="role" placeholder="Job Role" />
+
+    <select id="status">
+      <option>Applied</option>
+      <option>Interview</option>
+      <option>Offer</option>
+      <option>Rejected</option>
+    </select>
+
+    <button onclick="addJob()">Add Job</button>
+
+    <div id="jobList"></div>
+  </div>
+
+  <script>
+    let jobs = JSON.parse(localStorage.getItem("jobs")) || [];
+
+    function renderJobs() {
+      const list = document.getElementById("jobList");
+      list.innerHTML = "";
+
+      jobs.forEach((job, index) => {
+        const div = document.createElement("div");
+        div.className = "job";
+        div.innerHTML = `
+          <div>
+            <b>${job.company}</b> - ${job.role}<br/>
+            <small>Status: ${job.status}</small>
+          </div>
+          <button class="delete" onclick="deleteJob(${index})">X</button>
+        `;
+        list.appendChild(div);
+      });
+
+      localStorage.setItem("jobs", JSON.stringify(jobs));
+    }
+
+    function addJob() {
+      const company = document.getElementById("company").value;
+      const role = document.getElementById("role").value;
+      const status = document.getElementById("status").value;
+
+      if (!company || !role) {
+        alert("Please fill all fields");
+        return;
+      }
+
+      jobs.push({ company, role, status });
+      document.getElementById("company").value = "";
+      document.getElementById("role").value = "";
+      renderJobs();
+    }
+
+    function deleteJob(index) {
+      jobs.splice(index, 1);
+      renderJobs();
+    }
+
+    renderJobs();
+  </script>
+
+</body>
+</html>
